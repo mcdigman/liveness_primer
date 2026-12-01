@@ -1936,8 +1936,6 @@ class ContainerEnvironments:
         requirements = self._side_requirements(repo, sha)
         if not requirements:
             return
-        # Remove once PyYAML publishes cp315 wheels.
-        requirements = (*requirements, "Cython>=3.0; python_version >= '3.15'")
         # Same filesystem as the wheelhouse, so promotion is an atomic rename.
         with tempfile.TemporaryDirectory(prefix='liveness-primer-fetch-', dir=wheelhouse.parent) as scratch:
             staging = Path(scratch)
