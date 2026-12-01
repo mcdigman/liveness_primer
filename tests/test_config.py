@@ -110,9 +110,9 @@ def test_github_owner_repo_accepts_dotted_repository_names() -> None:
 
 def test_tool_settings_bounds() -> None:
     with pytest.raises(ValidationError):
-        ToolSettings.model_validate({'timeout': 0})
+        ToolSettings.model_validate({'timeout': 0})  # pyrefly: ignore[bad-argument-type]
     with pytest.raises(ValidationError):
-        ToolSettings.model_validate({'cost': -1})
+        ToolSettings.model_validate({'cost': -1})  # pyrefly: ignore[bad-argument-type]
     settings = ToolSettings(command=('{exe}', '--flag'), args=('-v',), targets=('src',), timeout=5.0, cost=2.0)
     assert settings.expected_clean is False
 

@@ -354,7 +354,7 @@ def _emit_vulture(findings: Sequence[FakeFinding], raw_lines: Sequence[str]) -> 
         The default vulture exit code: 3 with output, 0 when clean.
     """
     lines = [finding.report_line() for finding in findings]
-    lines.extend(str(raw) for raw in raw_lines)
+    lines.extend(raw for raw in raw_lines)
     for line in lines:
         sys.stdout.write(line + '\n')
     return 3 if lines else 0

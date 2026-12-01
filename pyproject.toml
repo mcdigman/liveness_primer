@@ -77,7 +77,7 @@ license = [
     "httpx>=0.28,<1",
 ]
 dev = [
-    "pytest>=7.0",
+    "pytest>=8.4",
     "ruff",
     "mypy",
     "pyright",

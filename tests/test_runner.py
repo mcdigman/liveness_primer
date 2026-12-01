@@ -697,9 +697,9 @@ def test_side_copy_refuses_a_checkout_outside_the_cache(
         options=DEFAULT_OPTIONS,
         async_launcher=recording_launcher,
     )
-    with pytest.raises(ExceptionGroup) as excinfo:
+    expected = pytest.RaisesExc(RunnerError, match='not a checkout cache entry')
+    with pytest.RaisesGroup(expected, flatten_subgroups=True):
         runner.run_escape_hatch([project], base_cmd=('detector',), head_cmd=('detector',))
-    assert excinfo.group_contains(RunnerError, match='not a checkout cache entry')
     assert launched == []
     assert (outside / 'marker.txt').read_text(encoding='utf-8') == 'outside'
 

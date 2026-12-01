@@ -203,9 +203,9 @@ def test_source_excerpt_shape_is_validated() -> None:
     with pytest.raises(ValidationError, match='at least 1'):
         SourceExcerpt(start_line=4, lines=(), omitted_lines=0)
     with pytest.raises(ValidationError, match='greater than or equal'):
-        SourceExcerpt.model_validate({'start_line': 0, 'lines': ('x',), 'omitted_lines': 0})
+        SourceExcerpt.model_validate({'start_line': 0, 'lines': ('x',), 'omitted_lines': 0})  # pyrefly: ignore[bad-argument-type]
     with pytest.raises(ValidationError, match='greater than or equal'):
-        SourceExcerpt.model_validate({'start_line': 1, 'lines': ('x',), 'omitted_lines': -1})
+        SourceExcerpt.model_validate({'start_line': 1, 'lines': ('x',), 'omitted_lines': -1})  # pyrefly: ignore[bad-argument-type]
 
 
 def test_diff_rollup_requires_exactly_one_group_key() -> None:
@@ -218,7 +218,7 @@ def test_diff_rollup_requires_exactly_one_group_key() -> None:
     with pytest.raises(ValidationError, match='exactly one of rule_id and kind'):
         DiffRollup(diff_class=DiffClass.NEW, rule_id=None, kind=None, count=1)
     with pytest.raises(ValidationError, match='greater than or equal'):
-        DiffRollup.model_validate({'diff_class': DiffClass.NEW, 'rule_id': 'SKY-U001', 'kind': None, 'count': 0})
+        DiffRollup.model_validate({'diff_class': DiffClass.NEW, 'rule_id': 'SKY-U001', 'kind': None, 'count': 0})  # pyrefly: ignore[bad-argument-type]
 
 
 def project_report(totals: DiffTotals, rollups: tuple[DiffRollup, ...]) -> ProjectReport:
@@ -535,9 +535,9 @@ def test_explorer_review_rejects_duplicate_locators_within_a_tuple() -> None:
 
 def test_finding_locator_bounds() -> None:
     with pytest.raises(ValidationError, match='line'):
-        FindingLocator.model_validate({'project': 'demo', 'identity': 'a' * 64, 'line': 0, 'occurrence': 0})
+        FindingLocator.model_validate({'project': 'demo', 'identity': 'a' * 64, 'line': 0, 'occurrence': 0})  # pyrefly: ignore[bad-argument-type]
     with pytest.raises(ValidationError, match='occurrence'):
-        FindingLocator.model_validate({'project': 'demo', 'identity': 'a' * 64, 'line': 1, 'occurrence': -1})
+        FindingLocator.model_validate({'project': 'demo', 'identity': 'a' * 64, 'line': 1, 'occurrence': -1})  # pyrefly: ignore[bad-argument-type]
 
 
 def test_schema_version_is_constrained_to_the_supported_version() -> None:
