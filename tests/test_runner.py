@@ -698,7 +698,10 @@ def test_side_copy_refuses_a_checkout_outside_the_cache(
         async_launcher=recording_launcher,
     )
     expected = pytest.RaisesExc(RunnerError, match='not a checkout cache entry')
-    with pytest.RaisesGroup(expected, flatten_subgroups=True):
+    # Both sides fail concurrently: the second error is raised only if it beats cancellation.
+    one_side = pytest.RaisesGroup(expected)
+    both_sides = pytest.RaisesGroup(expected, expected)
+    with pytest.RaisesGroup(pytest.RaisesExc(check=lambda exc: one_side.matches(exc) or both_sides.matches(exc))):
         runner.run_escape_hatch([project], base_cmd=('detector',), head_cmd=('detector',))
     assert launched == []
     assert (outside / 'marker.txt').read_text(encoding='utf-8') == 'outside'
