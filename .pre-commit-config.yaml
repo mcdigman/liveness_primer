@@ -51,14 +51,14 @@ repos:
   - id: ssort
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.17.6
+  rev: v0.17.7
   hooks:
   - id: ruff-check
     args: [--fix, --preview]
   - id: ruff-format
 
 - repo: https://github.com/facebook/pyrefly-pre-commit
-  rev: 1.5.0
+  rev: 1.5.3
   hooks:
   - id: pyrefly-check
     args: [--preset=strict]
@@ -67,13 +67,13 @@ repos:
     # isolated hook environment can resolve them.
     additional_dependencies:
       - pydantic>=2.14.4
-      - platformdirs>=4.14.8
-      - filelock>=4.3.1
+      - platformdirs>=4.15.1
+      - filelock>=4.6.1
       - packaging>=26.4
-      - PyYAML>=6.0.4
+      - PyYAML>=6.0.5
       - types-PyYAML
       - rich>=15.0.0
-      - httpx>=0.28.1,<1
+      - httpx>=0.29.0,<1
       - pytest
 
 - repo: https://github.com/zizmorcore/zizmor-pre-commit
