@@ -51,7 +51,7 @@ repos:
   - id: ssort
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.17.7
+  rev: v0.17.8
   hooks:
   - id: ruff-check
     args: [--fix, --preview]
@@ -67,8 +67,8 @@ repos:
     # isolated hook environment can resolve them.
     additional_dependencies:
       - pydantic>=2.14.4
-      - platformdirs>=4.15.1
-      - filelock>=4.6.1
+      - platformdirs>=4.16.0
+      - filelock>=4.7.0
       - packaging>=26.4
       - PyYAML>=6.0.5
       - types-PyYAML
